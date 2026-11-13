@@ -90,6 +90,12 @@ model ToolkitSession {
   // WP1: raw router result + original prompt + per-answer sources
   // ('extracted' | 'user') captured on the clarify screen.
   routerOutput       Json?
+  // The founder's own typed answers, verbatim, captured at verdict time.
+  // Previously these lived only in localStorage (`fresco-inputs-<id>`), so the
+  // DB kept the verdict and lost the input that produced it. Column is named
+  // founder_responses; shape is { capturedAt, house, evaluateMode, prompt,
+  // answers: Record<stepId, string>, questions: Record<stepId, string>, sources }.
+  founderResponses   Json?     @map("founder_responses")
   sentenceOfTruth    String?
   isLocked           Boolean   @default(false)
   decision           String?

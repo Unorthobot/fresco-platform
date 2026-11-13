@@ -27,6 +27,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
       ...(data.decisionConfidence !== undefined && { decisionConfidence: data.decisionConfidence }),
       ...(data.decisionAt !== undefined && { decisionAt: new Date(data.decisionAt) }),
       ...(data.routerOutput !== undefined && { routerOutput: data.routerOutput }),
+      ...(data.founderResponses !== undefined && { founderResponses: data.founderResponses }),
       updatedAt: new Date(),
     },
   });

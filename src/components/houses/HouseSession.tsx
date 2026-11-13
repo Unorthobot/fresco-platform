@@ -2881,6 +2881,35 @@ export function HouseSession({ houseId, workspaceId, sessionId, onBack, onNaviga
   // the previous one; without the flag the systems merge would duplicate it.
   const persistResult = async (data: HouseResult, opts?: { newRun?: boolean }) => {
     if (!session) return;
+    // Persist the founder's own answers alongside the verdict. They were only
+    // ever held in localStorage (`fresco-inputs-<id>`), which meant the DB kept
+    // the engine's conclusion and lost the input it was drawn from — a verdict
+    // with no record of what was read. Verbatim, unprocessed, keyed by step id,
+    // with the canonical question text so the row is legible without the app.
+    // This writes no verdict or scoring fields and is not read by the run.
+    const persistFounderResponses = async () => {
+      const storeSession = useFrescoStore.getState().sessions.find(s => s.id === sessionId) as any;
+      const founderResponses = {
+        capturedAt: new Date().toISOString(),
+        house: houseId,
+        evaluateMode: houseId === 'evaluate' ? evaluateMode : null,
+        prompt: storeSession?.routerOutput?.prompt ?? null,
+        answers: { ...values },
+        questions: Object.fromEntries(
+          questionsFor(houseId, houseId === 'evaluate' ? evaluateMode : null).map(q => [q.id, q.question])
+        ),
+        // 'extracted' | 'user' per answer, set on the clarify screen.
+        sources: storeSession?.routerOutput?.sources ?? null,
+      };
+      try {
+        await fetch(`/api/sessions/${sessionId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ founderResponses }),
+        });
+      } catch { /* guest sessions have no DB row; localStorage still holds them */ }
+    };
+    void persistFounderResponses();
     await db.saveAIOutputs(sessionId, {
       insights: data.keyIssues, sentenceOfTruth: data.sentenceOfTruth, necessaryMoves: data.necessaryMoves,
     });

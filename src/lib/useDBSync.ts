@@ -63,6 +63,8 @@ export function useDBSync() {
         status: 'draft',
         // Preserve the full aiOutputs JSON from DB (includes houseResult for house sessions)
         aiOutputs: s.aiOutputs || null,
+        // The founder's verbatim answers as persisted at verdict time.
+        founderResponses: s.founderResponses || null,
         steps: s.stepResponses ? Object.entries(s.stepResponses).map(([k, v]: any) => ({
           id: `${s.id}-step-${k}`,
           stepNumber: parseInt(k),
