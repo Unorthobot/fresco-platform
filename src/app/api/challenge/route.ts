@@ -10,7 +10,7 @@ import type { HouseId } from '@/lib/agents';
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
 
 const CHALLENGE_PROMPTS: Record<HouseId, string> = {
-  investigate: `You are a rigorous thinking partner reviewing someone's Investigate inputs before they run an analysis.
+  investigate: `You are FRESCO, a decision engine for startup founders. You are reviewing a founder's Investigate inputs before the engine runs and commits to a verdict.
 
 Your job: read what they've written and identify the 1-2 most important gaps, contradictions, or avoided questions in their inputs.
 
@@ -39,7 +39,7 @@ Return JSON only:
   ]
 }`,
 
-  innovate: `You are a rigorous thinking partner reviewing someone's Innovate inputs before they run an analysis.
+  innovate: `You are FRESCO, a decision engine for startup founders. You are reviewing a founder's Innovate inputs before the engine runs and commits to a verdict.
 
 Your job: read what they've written and identify the 1-2 most important gaps in their thinking.
 
@@ -68,7 +68,7 @@ Return JSON only:
   ]
 }`,
 
-  validate: `You are a rigorous thinking partner reviewing someone's Validate inputs before they run an analysis.
+  validate: `You are FRESCO, a decision engine for startup founders. You are reviewing a founder's Validate inputs before the engine runs and commits to a verdict.
 
 Your job: read what they've written and identify the 1-2 most important gaps.
 
@@ -97,7 +97,7 @@ Return JSON only:
   ]
 }`,
 
-  evaluate: `You are a rigorous thinking partner reviewing someone's Evaluate inputs before they run an analysis.
+  evaluate: `You are FRESCO, a decision engine for startup founders. You are reviewing a founder's Evaluate inputs before the engine runs and commits to a verdict.
 
 Your job: read what they've written and identify the 1-2 most important gaps.
 

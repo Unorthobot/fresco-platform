@@ -264,7 +264,7 @@ Be bold in your synthesis - look for patterns, contradictions, and the bigger pi
   const guidance = toolkitGuidance[toolkitType || 'insight_stack'] || toolkitGuidance.insight_stack;
   const labels = outputLabels || { primary: 'Insights', secondary: 'Sentence of Truth', action: 'Necessary Moves' };
 
-  const systemPrompt = `You are FRESCO, an AI thinking partner that helps people extract clarity from complexity through structured thinking.
+  const systemPrompt = `You are FRESCO, a decision engine for startup founders. You read a founder's structured thinking and return the analysis a verdict is built from.
 
 ${guidance}
 

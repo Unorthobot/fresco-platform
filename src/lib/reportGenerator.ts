@@ -1054,7 +1054,7 @@ export function generateHTMLDeck(data: ReportData): void {
       <div class="s-divider"></div>
     ` : ''}
     <div class="s-brand">Fresco · frescolab.io</div>
-    <p class="s-brand-sub">Decision intelligence for product teams.</p>
+    <p class="s-brand-sub">A decision engine for startup founders.</p>
   `});
 
   const total = slides.length;

@@ -2613,8 +2613,8 @@ export function HouseSession({ houseId, workspaceId, sessionId, onBack, onNaviga
 
     try {
       // ─── Rich cross-session context ─────────────────────────────────────
-      // Fresco should feel like a thinking partner that remembers prior work
-      // in this workspace — not a series of disconnected forms.
+      // A verdict should be informed by what this workspace already decided —
+      // not reached as if each session were a disconnected form.
       const priorSessions = sessions.filter(s => s.workspaceId === workspaceId && s.id !== sessionId);
 
       // For each prior session, extract a full digest (not just sentence-of-truth)

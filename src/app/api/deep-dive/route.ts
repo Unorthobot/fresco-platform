@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
     const originalLensName = lensLabels[originalLens] || originalLens;
     const lensDescription = lensDescriptions[deepDiveLens] || '';
     
-    const systemPrompt = `You are FRESCO, an AI thinking partner. You help people explore their insights more deeply by applying different thinking lenses.
+    const systemPrompt = `You are FRESCO, a decision engine for startup founders. You help a founder examine an insight from their analysis more closely by applying different thinking lenses.
 
 Your approach for ${lensName} thinking: ${lensDescription}
 
