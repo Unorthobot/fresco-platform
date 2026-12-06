@@ -17,7 +17,6 @@ import { SettingsPage } from '@/components/SettingsPage';
 import { AccountPage } from '@/components/AccountPage';
 import { TeamPage } from '@/components/TeamPage';
 import { ToastProvider } from '@/components/ui/Toast';
-import { Onboarding, useOnboarding } from '@/components/ui/Onboarding';
 import { NewWorkspaceModal } from '@/components/ui/NewWorkspaceModal';
 import { PricingModal } from '@/components/ui/PricingModal';
 import { GuestImportPrompt } from '@/components/ui/GuestImportPrompt';
@@ -53,7 +52,6 @@ export default function FrescoAppContent() {
   // WP1 — clarify state: the routed prompt awaiting confirmation.
   const [clarify, setClarify] = useState<{ prompt: string; router: RouterResult } | null>(null);
   const [clarifyStarting, setClarifyStarting] = useState(false);
-  const { showOnboarding, completeOnboarding } = useOnboarding();
   const { data: session, status } = useSession();
   const { isSyncComplete, pendingGuestImport, importGuestWork, discardGuestWork } = useDBSync();
   const db = useDBWrite();
@@ -779,8 +777,6 @@ export default function FrescoAppContent() {
         </AnimatePresence>
         </ErrorBoundary>
       </main>
-
-      {showOnboarding && <Onboarding onComplete={completeOnboarding} />}
 
       <UpgradeModal
         isOpen={showUpgradeModal}

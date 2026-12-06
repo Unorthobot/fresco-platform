@@ -7,7 +7,6 @@ export { NextToolkitCTA } from './NextToolkitCTA';
 export { ToastProvider, useToast } from './Toast';
 export { SaveIndicator } from './SaveIndicator';
 export { Modal, ConfirmDialog } from './Modal';
-export { Onboarding, useOnboarding } from './Onboarding';
 export { SectionAnchors, useScrollToSection } from './SectionAnchors';
 
 // Thinking Mode Enhancements
